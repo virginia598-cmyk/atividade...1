@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Conversor de Temperatura</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    padding: 50px;
+    text-align: center;
+}
+.container {
+    background: #fff;
+    padding: 25px;
+    margin: auto;
+    width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 16px;
+}
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background: #2196F3;
+    color: white;
+    border-radius: 5px;
+}
+button:hover {
+    background: #0b7dda;
+}
+.resultado {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Conversor de Temperatura</h2>
+    <input type="number" id="celsius" placeholder="Digite a temperatura em °C">
+    <br>
+    <button id="converter">Converter</button>
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+document.getElementById("converter").addEventListener("click", function() {
+    const input = document.getElementById("celsius").value.trim();
+
+    if(input === "" || isNaN(input)) {
+        document.getElementById("resultado").innerHTML = "<span style='color:red;'>Digite um valor válido.</span>";
+        return;
+    }
+
+    const celsius = parseFloat(input);
+    const fahrenheit = (celsius * 9 / 5) + 32;
+    const kelvin = celsius + 273.15;
+
+    document.getElementById("resultado").innerHTML = `
+        <strong>Resultados:</strong><br>
+        Celsius: ${celsius.toFixed(2)} °C<br>
+        Fahrenheit: ${fahrenheit.toFixed(2)} °F<br>
+        Kelvin: ${kelvin.toFixed(2)} K
+    `;
+});
+</script>
+
+</body>
+</html>
